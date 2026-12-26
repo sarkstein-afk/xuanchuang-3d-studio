@@ -250,17 +250,17 @@
   </section>
 
   <div class="sec-title" id="stl-checker">
-    <h2>Free Online STL Volume &amp; Bambu Bed-Fit Checker</h2>
-    <span>100% browser-local (files never leave your computer) · Powered by PrintAudit &amp; BambuPlate Pro</span>
+    <h2>Free Browser-Local .STL &amp; Bambu .3MF Analyzer (Zero Upload)</h2>
+    <span>100% browser-local (supports binary/ASCII .STL &amp; multi-object Bambu Studio .3MF)</span>
   </div>
   <section class="tool-box">
     <div>
       <div id="drop" class="drop">
-        <div style="font-size:15px;font-weight:700;">Drop any binary or ASCII .STL here (or click to test)</div>
-        <div style="color:var(--muted);font-size:12px;margin-top:6px;">Instant exact volume (cm³), bounding box, PLA estimate &amp; Bambu A1 Mini / X1C / P1S bed fit</div>
-        <input id="fi" type="file" accept=".stl" style="display:none" />
+        <div style="font-size:15px;font-weight:700;">Drop any .STL or Bambu .3MF plate here (or click to test)</div>
+        <div style="color:var(--muted);font-size:12px;margin-top:6px;">Instant volume (cm³), multi-object count, PLA estimate, A1 Mini / 256³ fit &amp; P1/X1 cutter zone check</div>
+        <input id="fi" type="file" accept=".stl,.3mf" style="display:none" />
       </div>
-      <div id="meta" style="margin-top:10px;font-size:12.5px;color:var(--muted);">Ready — try dropping any STL (or download our free 5-min Tolerance Test Coupon above!).</div>
+      <div id="meta" style="margin-top:10px;font-size:12.5px;color:var(--muted);">Ready — drop any .STL or Bambu Studio .3MF (or test our free 5-min Tolerance Coupon STL above!).</div>
     </div>
     <div>
       <div class="kpis" style="margin-top:0;">
@@ -307,6 +307,18 @@
         <div class="kpi"><div class="l">A1 Mini Fit</div><div class="v" id="rGfFit">✓ Fits</div></div>
       </div>
       <p style="font-size:12px;color:var(--muted);margin-top:12px;">Read our <a href="guides/bambu-lab-3d-print-tolerance-guide.html" style="color:#60a5fa;">Bambu Lab Tolerance &amp; Sideways IKEA Skadis Cleat Guide</a> or grab the MIT CLI <a href="https://github.com/sarkstein-afk/gridfinity-skadis-calc" style="color:#60a5fa;" target="_blank" rel="noopener">gridfinity-skadis-calc</a>.</p>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--line);">
+        <div style="font-weight:700;font-size:14px;margin-bottom:8px;">M2–M6 Brass Heat-Set Insert &amp; Clearance Lookup</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;">
+          <label style="color:var(--muted);">Metric Size<select id="hSize" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:#fff;"><option>M2</option><option>M2.5</option><option selected>M3</option><option>M4</option><option>M5</option><option>M6</option></select></label>
+          <label style="color:var(--muted);">Filament<select id="hMat" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:#fff;"><option selected>PLA</option><option>PETG</option><option>ABS</option><option>ASA</option><option>PA-CF</option></select></label>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="l">Insert Hole ID</div><div class="v" id="rHId">Ø4.30 mm</div></div>
+          <div class="kpi"><div class="l">Min Boss OD</div><div class="v" id="rHBoss">Ø8.40 mm</div></div>
+          <div class="kpi"><div class="l">Self-Tap / Clear</div><div class="v" id="rHClr">2.7 / 3.4</div></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -390,10 +402,93 @@ drop.ondragleave = () => drop.classList.remove("drag");
 drop.ondrop = e => { e.preventDefault(); drop.classList.remove("drag"); loadStl(e.dataTransfer.files[0]); };
 fi.onchange = e => loadStl(e.target.files[0]);
 
+function applyMeshSummary(f, tris, objCount) {
+  let xn=Infinity,yn=Infinity,zn=Infinity,xx=-Infinity,yx=-Infinity,zx=-Infinity,v6=0;
+  for (const [a,b,c] of tris) {
+    for (const v of [a,b,c]) {
+      if(v[0]<xn)xn=v[0]; if(v[0]>xx)xx=v[0];
+      if(v[1]<yn)yn=v[1]; if(v[1]>yx)yx=v[1];
+      if(v[2]<zn)zn=v[2]; if(v[2]>zx)zx=v[2];
+    }
+    v6 += a[0]*(b[1]*c[2]-b[2]*c[1]) + a[1]*(b[2]*c[0]-b[0]*c[2]) + a[2]*(b[0]*c[1]-b[1]*c[0]);
+  }
+  const dx=xx-xn, dy=yx-yn, dz=zx-zn, vol=Math.abs(v6)/6000.0, g=vol*0.42*1.24;
+  const cutterWarn = (objCount > 0 && xn < 18 && yn < 28 && xx > 0 && yyOk(yx));
+  const extra = objCount > 1 ? ` · ${objCount} objects` : "";
+  document.getElementById("meta").textContent = `Analyzed locally: ${f.name} (${(f.size/1024).toFixed(1)} KB${extra})${cutterWarn ? " · Note: check P1/X1 front-left cutter zone" : ""}`;
+  document.getElementById("oBox").textContent = `${dx.toFixed(1)}×${dy.toFixed(1)}×${dz.toFixed(1)}`;
+  document.getElementById("oVol").textContent = `${vol.toFixed(1)} cm³`;
+  document.getElementById("oTri").textContent = tris.length.toLocaleString();
+  document.getElementById("oGram").textContent = `${g.toFixed(1)} g`;
+  document.getElementById("oA1").textContent = (dx<=176&&dy<=176&&dz<=180) ? "✓ Fits" : "✗ Too Big";
+  document.getElementById("o256").textContent = (dx<=250&&dy<=250&&dz<=256) ? "✓ Fits" : "✗ Too Big";
+  const cg = document.getElementById("cGram");
+  if (cg) { cg.value = Math.max(1, Math.round(g)); recalcTools(); }
+}
+function yyOk(y){ return y > 0; }
+
+async function inflateRaw(bytes) {
+  const ds = new DecompressionStream("deflate-raw");
+  const w = ds.writable.getWriter(); w.write(bytes); w.close();
+  return new Uint8Array(await new Response(ds.readable).arrayBuffer());
+}
+
+async function parse3mfEntries(buf) {
+  const dv = new DataView(buf), u8 = new Uint8Array(buf);
+  let eocd = -1;
+  for (let i = u8.length - 22; i >= Math.max(0, u8.length - 65558); i--) {
+    if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) return {};
+  const cdOff = dv.getUint32(eocd + 16, true), cdCnt = dv.getUint16(eocd + 10, true);
+  const dec = new TextDecoder(), files = {};
+  let p = cdOff;
+  for (let i = 0; i < cdCnt; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const method = dv.getUint16(p + 10, true);
+    const compSize = dv.getUint32(p + 20, true);
+    const nLen = dv.getUint16(p + 28, true), exLen = dv.getUint16(p + 30, true), cmLen = dv.getUint16(p + 32, true);
+    const lOff = dv.getUint32(p + 42, true);
+    const name = dec.decode(u8.subarray(p + 46, p + 46 + nLen)).replace(/^\//, "");
+    p += 46 + nLen + exLen + cmLen;
+    if (!name.toLowerCase().endsWith(".model")) continue;
+    const ln = dv.getUint16(lOff + 26, true), le = dv.getUint16(lOff + 28, true);
+    const raw = u8.subarray(lOff + 30 + ln + le, lOff + 30 + ln + le + compSize);
+    const data = method === 0 ? raw : (method === 8 ? await inflateRaw(raw) : null);
+    if (data) files[name] = dec.decode(data);
+  }
+  return files;
+}
+
+async function load3mf(f, buf) {
+  const models = await parse3mfEntries(buf);
+  const dp = new DOMParser(), tris = [];
+  let objCount = 0;
+  for (const xmlStr of Object.values(models)) {
+    const doc = dp.parseFromString(xmlStr, "application/xml");
+    doc.querySelectorAll("object").forEach(obj => {
+      const vs = Array.from(obj.querySelectorAll("vertex")).map(v => [+v.getAttribute("x"), +v.getAttribute("y"), +v.getAttribute("z")]);
+      const ts = obj.querySelectorAll("triangle");
+      if (vs.length && ts.length) {
+        objCount++;
+        ts.forEach(t => {
+          const a = vs[+t.getAttribute("v1")], b = vs[+t.getAttribute("v2")], c = vs[+t.getAttribute("v3")];
+          if (a && b && c) tris.push([a, b, c]);
+        });
+      }
+    });
+  }
+  if (tris.length) applyMeshSummary(f, tris, objCount);
+  else document.getElementById("meta").textContent = `Could not find mesh triangles inside ${f.name}.`;
+}
+
 function loadStl(f) {
   if (!f) return;
-  document.getElementById("meta").textContent = `Analyzed locally: ${f.name} (${(f.size/1024).toFixed(1)} KB)`;
   f.arrayBuffer().then(buf => {
+    if (f.name.toLowerCase().endsWith(".3mf")) {
+      load3mf(f, buf);
+      return;
+    }
     const dv = new DataView(buf);
     let tris = [];
     if (buf.byteLength >= 84) {
@@ -418,26 +513,19 @@ function loadStl(f) {
         if (cur.length === 3) { tris.push(cur); cur = []; }
       }
     }
-    let xn=Infinity,yn=Infinity,zn=Infinity,xx=-Infinity,yx=-Infinity,zx=-Infinity,v6=0;
-    for (const [a,b,c] of tris) {
-      for (const v of [a,b,c]) {
-        if(v[0]<xn)xn=v[0]; if(v[0]>xx)xx=v[0];
-        if(v[1]<yn)yn=v[1]; if(v[1]>yx)yx=v[1];
-        if(v[2]<zn)zn=v[2]; if(v[2]>zx)zx=v[2];
-      }
-      v6 += a[0]*(b[1]*c[2]-b[2]*c[1]) + a[1]*(b[2]*c[0]-b[0]*c[2]) + a[2]*(b[0]*c[1]-b[1]*c[0]);
-    }
-    const dx=xx-xn, dy=yx-yn, dz=zx-zn, vol=Math.abs(v6)/6000.0, g=vol*0.42*1.24;
-    document.getElementById("oBox").textContent = `${dx.toFixed(1)}×${dy.toFixed(1)}×${dz.toFixed(1)}`;
-    document.getElementById("oVol").textContent = `${vol.toFixed(1)} cm³`;
-    document.getElementById("oTri").textContent = tris.length.toLocaleString();
-    document.getElementById("oGram").textContent = `${g.toFixed(1)} g`;
-    document.getElementById("oA1").textContent = (dx<=170&&dy<=170&&dz<=180) ? "✓ Fits" : "✗ Too Big";
-    document.getElementById("o256").textContent = (dx<=246&&dy<=246&&dz<=256) ? "✓ Fits" : "✗ Too Big";
-    const cg = document.getElementById("cGram");
-    if (cg) { cg.value = Math.max(1, Math.round(g)); recalcTools(); }
+    applyMeshSummary(f, tris, 1);
   });
 }
+
+const HEATSET_DB = {
+  "M2":   [3.2, 6.4, 1.75, 2.4],
+  "M2.5": [3.7, 7.5, 2.20, 2.9],
+  "M3":   [4.3, 8.4, 2.70, 3.4],
+  "M4":   [5.6, 10.6, 3.60, 4.5],
+  "M5":   [6.4, 12.2, 4.50, 5.5],
+  "M6":   [8.0, 15.0, 5.40, 6.6]
+};
+const MAT_COMP = { "PLA": 0, "PETG": 0.05, "ABS": 0.12, "ASA": 0.12, "PA-CF": 0.08 };
 
 function recalcTools() {
   const g = Math.max(1, parseFloat(document.getElementById("cGram").value) || 48);
@@ -445,7 +533,7 @@ function recalcTools() {
   const hrs = Math.max(0.1, parseFloat(document.getElementById("cHrs").value) || 2.5);
   const w = Math.max(1, parseFloat(document.getElementById("cWaste").value) || 1.15);
   const mat = (g / 1000.0) * sp * w;
-  const mach = hrs * 0.45; // depreciation + electricity baseline ($0.45/hr)
+  const mach = hrs * 0.45;
   const cost = mat + mach;
   const retail = Math.max(2.99, Math.ceil(cost * 3.5) - 0.01);
   document.getElementById("rMat").textContent = "$" + mat.toFixed(2);
@@ -459,10 +547,19 @@ function recalcTools() {
   document.getElementById("rGfOut").textContent = `${ox}×${oy}`;
   document.getElementById("rGfZ").textContent = `${oz} mm`;
   document.getElementById("rGfFit").textContent = (ox <= 176 && oy <= 176 && oz <= 180) ? "✓ Fits" : "✗ >180mm";
+
+  const hs = document.getElementById("hSize"), hm = document.getElementById("hMat");
+  if (hs && hm && HEATSET_DB[hs.value]) {
+    const [hid, boss, tap, clr] = HEATSET_DB[hs.value];
+    const c = MAT_COMP[hm.value] || 0;
+    document.getElementById("rHId").textContent = `Ø${(hid + c).toFixed(2)} mm`;
+    document.getElementById("rHBoss").textContent = `Ø${Math.max(boss, hid + c + 3.4).toFixed(2)} mm`;
+    document.getElementById("rHClr").textContent = `${(tap + c).toFixed(2)} / ${(clr + c).toFixed(2)}`;
+  }
 }
-["cGram","cSpool","cHrs","cWaste","gX","gY","gU"].forEach(id => {
+["cGram","cSpool","cHrs","cWaste","gX","gY","gU","hSize","hMat"].forEach(id => {
   const el = document.getElementById(id);
-  if (el) el.addEventListener("input", recalcTools);
+  if (el) { el.addEventListener("input", recalcTools); el.addEventListener("change", recalcTools); }
 });
 recalcTools();
 </script>

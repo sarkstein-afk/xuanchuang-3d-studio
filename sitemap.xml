@@ -12,4 +12,16 @@
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
+  <url>
+    <loc>https://sarkstein-afk.github.io/xuanchuang-3d-studio/guides/blender-45-procedural-fdm-pla-hardware-rendering.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://sarkstein-afk.github.io/xuanchuang-3d-studio/guides/freecad-parametric-esp32-enclosure-design.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
 </urlset>

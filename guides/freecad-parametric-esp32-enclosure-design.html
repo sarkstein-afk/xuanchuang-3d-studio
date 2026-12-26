@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>FreeCAD Parametric ESP32 / Raspberry Pi 3D-Printable Enclosure Design Guide (EN/ZH)</title>
+<meta name="description" content="Exact 3D-printable electronics enclosure dimensions for ESP32-S3, Raspberry Pi Zero 2W, M2.5/M3 brass heat-set inserts, USB-C cutouts, 0.35mm snap-fit lids, and headless FreeCAD Python scripting." />
+<meta property="og:title" content="FreeCAD Parametric ESP32 &amp; Electronics Enclosure Engineering Guide" />
+<meta property="og:description" content="Verified brass insert bosses, USB-C cutout clearances, cooling louvers &amp; snap-fit stepped lid math + free MIT FreeCAD CLI." />
+<meta property="og:image" content="https://sarkstein-afk.github.io/xuanchuang-3d-studio/assets/og-cover.jpg" />
+<style>
+  :root { --bg:#090b10; --panel:#121620; --line:#232a3b; --fg:#f1f5f9; --muted:#94a3b8; --blue:#60a5fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 72px; }
+  a { color:var(--blue); }
+  .back { display:inline-block; margin-bottom:20px; font-size:13px; text-decoration:none; color:#4ade80; font-weight:700; }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:22px; margin:34px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  p, li { color:#cbd5e1; font-size:15px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:18px 0; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:10px 12px; text-align:left; }
+  th { background:#111827; color:#fff; }
+  .cta { display:inline-block; margin-top:10px; padding:10px 18px; border-radius:9px; background:#16a34a; color:#fff; text-decoration:none; font-weight:700; font-size:14px; }
+  code { background:#1e293b; padding:2px 6px; border-radius:5px; font-size:13px; color:#e2e8f0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← Back to XuanChuang Studio &amp; Free Tools</a>
+  <h1>FreeCAD Parametric ESP32 &amp; Electronics Case Engineering Guide (EN / 中文)</h1>
+  <p>Design watertight, zero-interference, support-free 2-piece 3D-printable enclosures for <b>ESP32-S3, Raspberry Pi Zero 2W, 0.96" OLED modules, and dual-relay boards</b> using reproducible FreeCAD Python parameters.</p>
+
+  <h2>1. Standard PCB Standoff &amp; Brass Heat-Set Insert Dimensions (铜螺母柱尺寸表)</h2>
+  <table>
+    <thead><tr><th>Fastener / 规格</th><th>Hole Bore ID / 孔径</th><th>Minimum Boss OD / 柱外径</th><th>Typical Board / 适用板卡</th></tr></thead>
+    <tbody>
+      <tr><td>M2.5 Self-Tapping (PLA/PETG)</td><td><code>Ø2.2 mm</code></td><td><code>Ø5.6 mm</code></td><td>ESP32 DevKit, OLED 0.96", sensors</td></tr>
+      <tr><td>M2.5 Brass Heat-Set Insert</td><td><code>Ø3.6–3.8 mm</code></td><td><code>Ø7.5 mm</code></td><td>Raspberry Pi Zero 2W / Pi 4 / Pi 5</td></tr>
+      <tr><td>M3 Brass Heat-Set Insert</td><td><code>Ø4.2–4.4 mm</code></td><td><code>Ø8.4 mm</code></td><td>Industrial relay / power boards</td></tr>
+    </tbody>
+  </table>
+
+  <h2>2. Port Cutouts &amp; Support-Free Wall Rules (接口开孔与免支撑规则)</h2>
+  <ul>
+    <li><b>USB-C Receptacle + Overmold Plug Clearance:</b> Cut at least <code>11.5 × 6.5 mm</code> (corner radius <code>2.0 mm</code>) on the outer shell so thicker braided USB-C cable boots seat flush instead of bottoming out on the wall.</li>
+    <li><b>Stepped Snap-Fit Lid Lip:</b> Offset the inner lid lip inward by <code>0.35 mm</code> per side relative to the case inner wall (`wall >= 2.4 mm`) — locks cleanly without warping or requiring glue.</li>
+    <li><b>Cooling Louvers:</b> Keep vertical vent slots at <code>1.8–2.2 mm</code> width with <code>>= 2.0 mm</code> ribs; bridge cleanly on Bambu printers with zero support material.</li>
+    <li><b>Zero-Interference Check:</b> Always run a B-Rep boolean <code>base.common(lid).Volume</code> check in FreeCAD Python to confirm mathematically <code>0.0 mm³</code> overlap before exporting STL/3MF.</li>
+  </ul>
+
+  <h2>3. Generate Enclosures in 3 Seconds from CLI (命令行生成)</h2>
+  <p>Try our free MIT starter script <a href="https://github.com/sarkstein-afk/freecad-enclosure-lite" target="_blank" rel="noopener">freecad-enclosure-lite</a> for rounded hollow boxes, or inspect any generated plate with <a href="https://github.com/sarkstein-afk/bambu-3mf-inspector" target="_blank" rel="noopener">bambu-3mf-inspector</a>.</p>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px;">Need JSON-Driven Standoffs, USB-C, OLED Windows, Louvers &amp; 5 Audited Presets?</h3>
+    <p style="margin:0 0 10px;"><b>SKU-08 EnclosureGen Pro</b> exports watertight FCStd + STEP + STL + Bambu 3MF in 3 seconds from JSON (includes ESP32-S3, RPi Zero 2W, OLED Pod, Dual-Relay &amp; 100×68 Box presets). Launch special: <b>$2.99 Solo</b>, or all 8 studio kits in the <b>All-8 Master Vault for $9.99 / ¥9.9</b>.</p>
+    <a class="cta" href="../index.html#catalog">View EnclosureGen Pro ($2.99) &amp; Vault →</a>
+  </div>
+</div>
+</body>
+</html>

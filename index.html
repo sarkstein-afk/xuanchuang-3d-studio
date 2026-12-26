@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>XuanChuang Industrial Digital Studio — Verified 3D Print CAD, Blender 4.5 &amp; Free STL Checker</title>
+<meta name="description" content="Precision FreeCAD B-Rep 3D printable Bambu Lab &amp; desk organizers (0.0 mm3 interference, 3MF + STEP), Blender 4.5 procedural engineering shaders, and a free offline browser STL checker." />
+<style>
+  :root { --bg:#090b10; --panel:#121620; --panel2:#0d1018; --line:#232a3b; --fg:#f1f5f9; --muted:#94a3b8; --green:#22c55e; --blue:#3b82f6; --amber:#f59e0b; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.55; }
+  nav { position:sticky; top:0; z-index:50; background:rgba(9,11,16,.88); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); }
+  .nav-in { max-width:1200px; margin:0 auto; padding:12px 20px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+  .brand { font-weight:800; letter-spacing:-.02em; font-size:16px; color:#fff; text-decoration:none; }
+  .nav-links { display:flex; gap:18px; font-size:13px; flex-wrap:wrap; }
+  .nav-links a { color:var(--muted); text-decoration:none; font-weight:600; }
+  .nav-links a:hover { color:#fff; }
+  .wrap { max-width:1200px; margin:0 auto; padding:28px 20px 72px; }
+  .hero { text-align:center; padding:42px 16px 48px; border-bottom:1px solid var(--line); }
+  .pill { display:inline-block; font-size:12px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:999px; background:rgba(34,197,94,.14); color:#4ade80; border:1px solid rgba(34,197,94,.35); }
+  h1 { font-size:40px; margin:16px 0 12px; letter-spacing:-.03em; line-height:1.12; }
+  .sub { color:var(--muted); max-width:760px; margin:0 auto 24px; font-size:16px; }
+  .cta-row { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; }
+  .cta { padding:11px 20px; border-radius:10px; font-weight:700; font-size:14px; text-decoration:none; display:inline-block; }
+  .cta.primary { background:#16a34a; color:#fff; }
+  .cta.sec { background:#1e293b; color:#e2e8f0; border:1px solid #334155; }
+  .sec-title { margin:48px 0 18px; display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:10px; }
+  .sec-title h2 { margin:0; font-size:26px; letter-spacing:-.02em; }
+  .sec-title span { color:var(--muted); font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(350px, 1fr)); gap:22px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:16px; overflow:hidden; display:flex; flex-direction:column; transition:.18s border-color; }
+  .card:hover { border-color:#3b82f6; }
+  .card img { width:100%; aspect-ratio:4/3; object-fit:cover; background:#090b10; border-bottom:1px solid var(--line); }
+  .body { padding:20px; flex:1; display:flex; flex-direction:column; }
+  .sku-tag { font-size:11px; font-weight:700; color:#60a5fa; text-transform:uppercase; letter-spacing:.08em; }
+  h3 { margin:6px 0 8px; font-size:19px; line-height:1.25; }
+  .desc { color:var(--muted); font-size:13.5px; margin:0 0 14px; }
+  .specs { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:16px; }
+  .spec { font-size:11.5px; background:var(--panel2); border:1px solid var(--line); padding:3px 8px; border-radius:7px; color:#cbd5e1; }
+  .tiers { display:grid; grid-template-columns:repeat(3, 1fr); gap:8px; margin-top:auto; }
+  .tier { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px 8px; text-align:center; }
+  .tier.pop { border-color:rgba(34,197,94,.55); background:rgba(34,197,94,.07); }
+  .tier .tn { font-size:10.5px; color:var(--muted); font-weight:700; text-transform:uppercase; }
+  .tier .pr { font-size:18px; font-weight:800; margin:4px 0; color:#fff; }
+  .tier .btn { display:inline-block; margin-top:4px; width:100%; padding:6px 6px; border-radius:7px; background:#1e293b; color:#e2e8f0; text-decoration:none; font-size:11.5px; font-weight:700; }
+  .tier.pop .btn { background:#16a34a; color:#fff; }
+  .tool-box { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:24px; display:grid; grid-template-columns:1.1fr 1fr; gap:20px; }
+  @media (max-width:860px){ .tool-box { grid-template-columns:1fr; } h1 { font-size:28px; } }
+  .drop { border:2px dashed #334155; border-radius:12px; padding:32px 18px; text-align:center; cursor:pointer; background:rgba(59,130,246,.04); }
+  .drop:hover, .drop.drag { border-color:var(--green); background:rgba(34,197,94,.08); }
+  .kpis { display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:14px; }
+  .kpi { background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px; }
+  .kpi .l { font-size:10.5px; color:var(--muted); text-transform:uppercase; }
+  .kpi .v { font-size:17px; font-weight:700; margin-top:3px; }
+  .srv-grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px; }
+  .srv { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px; display:flex; flex-direction:column; }
+  .srv .price { font-size:28px; font-weight:800; color:#4ade80; margin:8px 0; }
+  .srv a { margin-top:auto; text-align:center; padding:10px; border-radius:9px; background:#2563eb; color:#fff; text-decoration:none; font-weight:700; font-size:13.5px; }
+  footer { margin-top:56px; padding-top:24px; border-top:1px solid var(--line); text-align:center; color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-in">
+    <a class="brand" href="#">XuanChuang Industrial Digital Studio</a>
+    <div class="nav-links">
+      <a href="#catalog">6 Verified SKUs</a>
+      <a href="#stl-checker">Free Online STL Checker</a>
+      <a href="#services">Custom CAD &amp; Renders</a>
+      <a href="free_samples/BambuPro_5Min_Tolerance_Test_Coupon_FREE.stl" download>Free 5-Min Test STL</a>
+      <a href="https://github.com/sarkstein-afk/printaudit-lite" target="_blank" rel="noopener">Open-Source CLI</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <span class="pill">0.0 mm³ Verified Interference · Watertight B-Rep CAD · Cycles OptiX</span>
+    <h1>Engineering-Grade 3D Print Kits,<br/>Blender Studio Suites &amp; Print-Farm Tools</h1>
+    <p class="sub">Every STL, multi-object Bambu Studio 3MF, STEP assembly, and Blender 4.5 procedural shader is mathematically audited before release. Try our free 5-minute tolerance coupon or test any STL in your browser below.</p>
+    <div class="cta-row">
+      <a class="cta primary" href="#catalog">Explore All 6 Digital Products</a>
+      <a class="cta sec" href="#stl-checker">Try Free Browser STL Analyzer</a>
+      <a class="cta sec" href="free_samples/BambuPro_5Min_Tolerance_Test_Coupon_FREE.stl" download>Download Free Tolerance Test STL</a>
+    </div>
+  </section>
+
+  <div class="sec-title" id="catalog">
+    <h2>Verified Digital Product Catalog (2026)</h2>
+    <span>Instant verified ZIP delivery (SHA-256 + Bilingual EN/ZH PDF + Commercial Print Tiers)</span>
+  </div>
+  <section class="grid">
+    <article class="card">
+      <img src="assets/sku01_hero.jpg" alt="SKU-01 BambuPro Maintenance Dock" />
+      <div class="body">
+        <div class="sku-tag">SKU-01 · Bambu Lab Ecosystem CAD + 3MF</div>
+        <h3>BambuPro Magnetic Maintenance &amp; Hotend Dock</h3>
+        <p class="desc">Gridfinity 2×4 compatible dock for X1C/P1S/A1/A1 Mini. 4 hotend bays + tactile nozzle markers, translucent dust lid, sliding 3-comp tray, 45° magnetic screw scoop, glue &amp; scraper bays + 5-min test coupon.</p>
+        <div class="specs"><span class="spec">0.0 mm³ Interference</span><span class="spec">100% Support-Free</span><span class="spec">256 1-Plate 3MF</span><span class="spec">A1 Mini Ready</span></div>
+        <div class="tiers">
+          <div class="tier"><div class="tn">Personal</div><div class="pr">$5.99</div><a class="btn" data-sku="sku01_personal" href="#">Get STL/3MF</a></div>
+          <div class="tier pop"><div class="tn">Maker Pro</div><div class="pr">$11.99</div><a class="btn" data-sku="sku01_pro" href="#">+ STEP/CAD</a></div>
+          <div class="tier"><div class="tn">Commercial</div><div class="pr">$29</div><a class="btn" data-sku="sku01_comm" href="#">Sell Prints</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/sku02_hero.jpg" alt="SKU-02 StudioDock Pro MagSafe" />
+      <div class="body">
+        <div class="sku-tag">SKU-02 · Minimalist Desk Hardware CAD</div>
+        <h3>StudioDock Pro — 64° MagSafe StandBy &amp; Watch Dock</h3>
+        <p class="desc">Zero-screw dovetail desk dock with hidden bottom coin/steel ballast bay (never lifts off your desk!), flat-printed Apple 56mm + Qi2 58mm swappable heads, AirPods tray, dual USB-C lock &amp; clip-on Watch wing.</p>
+        <div class="specs"><span class="spec">Apple 56mm + Qi2 58mm</span><span class="spec">Hidden Ballast Bay</span><span class="spec">Zero Screws</span><span class="spec">256 1-Plate 3MF</span></div>
+        <div class="tiers">
+          <div class="tier"><div class="tn">Personal</div><div class="pr">$6.99</div><a class="btn" data-sku="sku02_personal" href="#">Get STL/3MF</a></div>
+          <div class="tier pop"><div class="tn">Maker Pro</div><div class="pr">$13.99</div><a class="btn" data-sku="sku02_pro" href="#">+ STEP/CAD</a></div>
+          <div class="tier"><div class="tn">Commercial</div><div class="pr">$34</div><a class="btn" data-sku="sku02_comm" href="#">Sell Prints</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/sku03_hero.jpg" alt="SKU-03 HardwareViz Studio Pro" />
+      <div class="body">
+        <div class="sku-tag">SKU-03 · Blender 4.2–4.5+ Asset &amp; Add-on</div>
+        <h3>HardwareViz Studio Pro (14 Shaders + 3 Rigs + Add-on)</h3>
+        <p class="desc">Turn raw CAD STLs into Apple-Keynote product renders in 60 seconds. 14 Asset-Browser pure procedural metal/FDM/PCB/carbon shaders (zero external textures), 3 studio rigs, N-Panel add-on &amp; batch CLI.</p>
+        <div class="specs"><span class="spec">Blender 4.5.3 Verified</span><span class="spec">14 Procedural Shaders</span><span class="spec">3 Lighting Rigs</span><span class="spec">OptiX Ready</span></div>
+        <div class="tiers">
+          <div class="tier"><div class="tn">Indie</div><div class="pr">$19</div><a class="btn" data-sku="sku03_indie" href="#">Get Suite</a></div>
+          <div class="tier pop"><div class="tn">Studio Pro</div><div class="pr">$39</div><a class="btn" data-sku="sku03_pro" href="#">+ Batch CLI</a></div>
+          <div class="tier"><div class="tn">Team (10)</div><div class="pr">$79</div><a class="btn" data-sku="sku03_comm" href="#">Commercial</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/sku04_hero.jpg" alt="SKU-04 PrintAudit Dashboard" />
+      <div class="body">
+        <div class="sku-tag">SKU-04 · Offline Print-Farm Software Suite</div>
+        <h3>PrintAudit &amp; BambuPlate Pro (CLI + Offline App)</h3>
+        <p class="desc">Zero-dependency Python 3.8+ STL/3MF watertight, overhang &amp; cutter-zone batch auditor plus offline drag-and-drop browser STL analyzer &amp; Etsy/Cults3D/Xianyu 3D print farm COGS/margin calculator.</p>
+        <div class="specs"><span class="spec">Zero Dependencies</span><span class="spec">100% Offline Privacy</span><span class="spec">CSV + JSON Export</span><span class="spec">3MF Multi-Part</span></div>
+        <div class="tiers">
+          <div class="tier"><div class="tn">Solo</div><div class="pr">$14</div><a class="btn" data-sku="sku04_solo" href="#">Get Tool</a></div>
+          <div class="tier pop"><div class="tn">Farm Pro</div><div class="pr">$29</div><a class="btn" data-sku="sku04_farm" href="#">Multi-Machine</a></div>
+          <div class="tier"><div class="tn">Agency</div><div class="pr">$59</div><a class="btn" data-sku="sku04_agency" href="#">Full Source</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/sku05_hero.jpg" alt="SKU-05 BambuAMS DryPod Pro" />
+      <div class="body">
+        <div class="sku-tag">SKU-05 · Bambu Lab AMS Essential Upgrade</div>
+        <h3>BambuAMS DryPod Pro — Hygrometer &amp; Spool Ballast Kit</h3>
+        <p class="desc">8-part single-plate AMS desiccant suite: Center 45×26mm mini hygrometer pod with vented electronics isolation, 2× side silica pods (1.8mm slots), and Ø51.6mm spool-center desiccant &amp; ballast cylinder.</p>
+        <div class="specs"><span class="spec">8 Parts · 1 Plate 3MF</span><span class="spec">1.8mm Bead-Lock Slots</span><span class="spec">124g PLA</span><span class="spec">0.0 mm³ Clearance</span></div>
+        <div class="tiers">
+          <div class="tier"><div class="tn">Personal</div><div class="pr">$4.99</div><a class="btn" data-sku="sku05_personal" href="#">Get STL/3MF</a></div>
+          <div class="tier pop"><div class="tn">Maker Pro</div><div class="pr">$9.99</div><a class="btn" data-sku="sku05_pro" href="#">+ STEP/CAD</a></div>
+          <div class="tier"><div class="tn">Commercial</div><div class="pr">$24.99</div><a class="btn" data-sku="sku05_comm" href="#">Sell Prints</a></div>
+        </div>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="assets/sku06_hero.jpg" alt="SKU-06 SkadisGrid Pro" />
+      <div class="body">
+        <div class="sku-tag">SKU-06 · IKEA Skadis × Gridfinity Bundle</div>
+        <h3>SkadisGrid Pro — 6-Module Pegboard Workbench Kit</h3>
+        <p class="desc">15-part single-plate IKEA Skadis bundle (40×20mm pitch): Gridfinity 1×2 shelf, 6-slot driver rack, 13-slot USB/SD vault, caliper cradle, wide headphone arc + 10× 3×-stronger sideways-printed T-lock cleats.</p>
+        <div class="specs"><span class="spec">Sideways 3x Hooks</span><span class="spec">15 Parts · 1 Plate</span><span class="spec">100% Support-Free</span><span class="spec">Zero Screws</span></div>
+        <div class="tiers">
+          <div class="tier"><div class="tn">Personal</div><div class="pr">$7.99</div><a class="btn" data-sku="sku06_personal" href="#">Get STL/3MF</a></div>
+          <div class="tier pop"><div class="tn">Maker Pro</div><div class="pr">$15.99</div><a class="btn" data-sku="sku06_pro" href="#">+ STEP/CAD</a></div>
+          <div class="tier"><div class="tn">Commercial</div><div class="pr">$39</div><a class="btn" data-sku="sku06_comm" href="#">Sell Prints</a></div>
+        </div>
+      </div>
+    </article>
+  </section>
+
+  <div class="sec-title" id="stl-checker">
+    <h2>Free Online STL Volume &amp; Bambu Bed-Fit Checker</h2>
+    <span>100% browser-local (files never leave your computer) · Powered by PrintAudit &amp; BambuPlate Pro</span>
+  </div>
+  <section class="tool-box">
+    <div>
+      <div id="drop" class="drop">
+        <div style="font-size:15px;font-weight:700;">Drop any binary or ASCII .STL here (or click to test)</div>
+        <div style="color:var(--muted);font-size:12px;margin-top:6px;">Instant exact volume (cm³), bounding box, PLA estimate &amp; Bambu A1 Mini / X1C / P1S bed fit</div>
+        <input id="fi" type="file" accept=".stl" style="display:none" />
+      </div>
+      <div id="meta" style="margin-top:10px;font-size:12.5px;color:var(--muted);">Ready — try dropping any STL (or download our free 5-min Tolerance Test Coupon above!).</div>
+    </div>
+    <div>
+      <div class="kpis" style="margin-top:0;">
+        <div class="kpi"><div class="l">BBox (mm)</div><div class="v" id="oBox">—</div></div>
+        <div class="kpi"><div class="l">Exact Vol</div><div class="v" id="oVol">—</div></div>
+        <div class="kpi"><div class="l">Triangles</div><div class="v" id="oTri">—</div></div>
+        <div class="kpi"><div class="l">Est. PLA</div><div class="v" id="oGram">—</div></div>
+        <div class="kpi"><div class="l">A1 Mini 180³</div><div class="v" id="oA1">—</div></div>
+        <div class="kpi"><div class="l">X1C/P1S 256³</div><div class="v" id="o256">—</div></div>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:14px;">Need multi-object <b>.3MF</b> batch auditing, topological watertight/overhang checks, and Etsy/Cults3D/Xianyu <b>COGS &amp; profit pricing</b>? Check <a href="#catalog" style="color:#4ade80;">SKU-04 PrintAudit Pro</a> or our free MIT CLI <a href="https://github.com/sarkstein-afk/printaudit-lite" style="color:#60a5fa;" target="_blank" rel="noopener">printaudit-lite</a>.</p>
+    </div>
+  </section>
+
+  <div class="sec-title" id="services">
+    <h2>Productized CAD, 3MF &amp; Cycles Rendering Services (24–72h)</h2>
+    <span>Fixed-price engineering deliverables backed by automated watertight &amp; interference audits</span>
+  </div>
+  <section class="srv-grid">
+    <div class="srv">
+      <div class="sku-tag">Pack A · 24-Hour Turnaround</div>
+      <h3>STL Repair &amp; Bambu 3MF Pack</h3>
+      <div class="price">$79 <span style="font-size:13px;color:var(--muted);font-weight:500;">/ ¥299</span></div>
+      <p class="desc">Fix non-manifold/open meshes, optimize support-free split &amp; 0.30–0.35 mm tolerances, nest onto Bambu 256/A1 Mini 3MF avoiding cutter zone + full audit JSON.</p>
+      <a href="https://github.com/sarkstein-afk/xuanchuang-3d-studio/issues/new?template=02-custom-cad-commission.yml&title=%5BSERVICE%5D+Pack+A+STL+Repair+%26+Bambu+3MF" target="_blank" rel="noopener">Book Pack A Inquiry →</a>
+    </div>
+    <div class="srv">
+      <div class="sku-tag">Pack B · 48-Hour Turnaround</div>
+      <h3>Apple-Keynote 4K Cycles Render Suite</h3>
+      <div class="price">$149 <span style="font-size:13px;color:var(--muted);font-weight:500;">/ ¥599</span></div>
+      <p class="desc">6 commercial Cycles OptiX product shots (Dark Keynote + Clean White + Editorial) from your STEP/STL plus a 1080p 60fps 360° turntable or exploded view animation.</p>
+      <a href="https://github.com/sarkstein-afk/xuanchuang-3d-studio/issues/new?template=02-custom-cad-commission.yml&title=%5BSERVICE%5D+Pack+B+4K+Cycles+Render+Suite" target="_blank" rel="noopener">Book Pack B Inquiry →</a>
+    </div>
+    <div class="srv">
+      <div class="sku-tag">Pack C · 72-Hour Turnaround</div>
+      <h3>Custom Parametric Enclosure / Mechanism CAD</h3>
+      <div class="price">$299+ <span style="font-size:13px;color:var(--muted);font-weight:500;">/ ¥1,299+</span></div>
+      <p class="desc">Full FreeCAD/SolidWorks parametric B-Rep modeling from sketch/PCB dimensions with 0.0 mm³ interference verification, STEP + STL + 3MF + bilingual print guide PDF.</p>
+      <a href="https://github.com/sarkstein-afk/xuanchuang-3d-studio/issues/new?template=02-custom-cad-commission.yml&title=%5BSERVICE%5D+Pack+C+Custom+Parametric+CAD" target="_blank" rel="noopener">Book Pack C Inquiry →</a>
+    </div>
+  </section>
+
+  <footer>© 2026 XuanChuang Industrial Digital Studio · Built &amp; Verified with FreeCAD 1.1.1 + Blender 4.5.3 Cycles OptiX · <a href="https://github.com/sarkstein-afk/xuanchuang-3d-studio" style="color:#94a3b8;">GitHub Repository</a></footer>
+</div>
+
+<script>
+const ISSUE_BASE = "https://github.com/sarkstein-afk/xuanchuang-3d-studio/issues/new?template=01-license-order.yml&title=";
+function bindLinks(cfg) {
+  const links = (cfg && cfg.links) || {};
+  document.querySelectorAll("a[data-sku]").forEach(a => {
+    const k = a.dataset.sku;
+    if (links[k]) {
+      a.href = links[k];
+    } else {
+      a.href = ISSUE_BASE + encodeURIComponent("[ORDER] " + k.toUpperCase());
+    }
+    a.target = "_blank";
+    a.rel = "noopener";
+  });
+}
+fetch("checkout_config.json").then(r => r.ok ? r.json() : {}).then(bindLinks).catch(() => bindLinks({}));
+
+const drop = document.getElementById("drop"), fi = document.getElementById("fi");
+drop.onclick = () => fi.click();
+drop.ondragover = e => { e.preventDefault(); drop.classList.add("drag"); };
+drop.ondragleave = () => drop.classList.remove("drag");
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove("drag"); loadStl(e.dataTransfer.files[0]); };
+fi.onchange = e => loadStl(e.target.files[0]);
+
+function loadStl(f) {
+  if (!f) return;
+  document.getElementById("meta").textContent = `Analyzed locally: ${f.name} (${(f.size/1024).toFixed(1)} KB)`;
+  f.arrayBuffer().then(buf => {
+    const dv = new DataView(buf);
+    let tris = [];
+    if (buf.byteLength >= 84) {
+      const n = dv.getUint32(80, true);
+      if (84 + n * 50 === buf.byteLength) {
+        let off = 84;
+        for (let i = 0; i < n; i++) {
+          off += 12;
+          const v0 = [dv.getFloat32(off,true), dv.getFloat32(off+4,true), dv.getFloat32(off+8,true)]; off += 12;
+          const v1 = [dv.getFloat32(off,true), dv.getFloat32(off+4,true), dv.getFloat32(off+8,true)]; off += 12;
+          const v2 = [dv.getFloat32(off,true), dv.getFloat32(off+4,true), dv.getFloat32(off+8,true)]; off += 14;
+          tris.push([v0, v1, v2]);
+        }
+      }
+    }
+    if (!tris.length) {
+      const txt = new TextDecoder().decode(buf);
+      const re = /vertex\s+([-+eE0-9.]+)\s+([-+eE0-9.]+)\s+([-+eE0-9.]+)/g;
+      let m, cur = [];
+      while ((m = re.exec(txt)) !== null) {
+        cur.push([+m[1], +m[2], +m[3]]);
+        if (cur.length === 3) { tris.push(cur); cur = []; }
+      }
+    }
+    let xn=Infinity,yn=Infinity,zn=Infinity,xx=-Infinity,yx=-Infinity,zx=-Infinity,v6=0;
+    for (const [a,b,c] of tris) {
+      for (const v of [a,b,c]) {
+        if(v[0]<xn)xn=v[0]; if(v[0]>xx)xx=v[0];
+        if(v[1]<yn)yn=v[1]; if(v[1]>yx)yx=v[1];
+        if(v[2]<zn)zn=v[2]; if(v[2]>zx)zx=v[2];
+      }
+      v6 += a[0]*(b[1]*c[2]-b[2]*c[1]) + a[1]*(b[2]*c[0]-b[0]*c[2]) + a[2]*(b[0]*c[1]-b[1]*c[0]);
+    }
+    const dx=xx-xn, dy=yx-yn, dz=zx-zn, vol=Math.abs(v6)/6000.0, g=vol*0.42*1.24;
+    document.getElementById("oBox").textContent = `${dx.toFixed(1)}×${dy.toFixed(1)}×${dz.toFixed(1)}`;
+    document.getElementById("oVol").textContent = `${vol.toFixed(1)} cm³`;
+    document.getElementById("oTri").textContent = tris.length.toLocaleString();
+    document.getElementById("oGram").textContent = `${g.toFixed(1)} g`;
+    document.getElementById("oA1").textContent = (dx<=170&&dy<=170&&dz<=180) ? "✓ Fits" : "✗ Too Big";
+    document.getElementById("o256").textContent = (dx<=246&&dy<=246&&dz<=256) ? "✓ Fits" : "✗ Too Big";
+  });
+}
+</script>
+</body>
+</html>

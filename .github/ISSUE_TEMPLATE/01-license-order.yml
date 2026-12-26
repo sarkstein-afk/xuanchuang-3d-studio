@@ -1,0 +1,51 @@
+name: Digital Pack / Commercial License Order
+description: Request instant delivery & invoice for any XuanChuang 3D Studio SKU (Personal, Maker Pro + STEP, or Commercial Print License)
+title: "[ORDER] "
+labels: ["order", "digital-delivery"]
+body:
+  - type: dropdown
+    id: sku
+    attributes:
+      label: Product SKU
+      options:
+        - SKU-01 BambuPro Magnetic Maintenance & Hotend Dock ($5.99 / $11.99 / $29)
+        - SKU-02 StudioDock Pro 64-deg MagSafe & Watch Dock ($6.99 / $13.99 / $34)
+        - SKU-03 HardwareViz Studio Pro for Blender 4.5+ ($19 / $39 / $79)
+        - SKU-04 PrintAudit & BambuPlate Pro ($14 / $29 / $59)
+        - SKU-05 BambuAMS DryPod Pro 8-Part Kit ($4.99 / $9.99 / $24.99)
+        - SKU-06 SkadisGrid Pro 6-Module Workbench Kit ($7.99 / $15.99 / $39)
+        - All-6 Studio Mega Bundle ($49 Personal / $129 Commercial)
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: License Tier
+      options:
+        - Personal / Indie / Solo
+        - Maker Pro (+ Parametric STEP/FCStd or Batch CLI)
+        - Commercial Print / Team License
+    validations:
+      required: true
+  - type: dropdown
+    id: payment
+    attributes:
+      label: Preferred Escrow / Checkout Method
+      options:
+        - Gumroad / Stripe Card (USD)
+        - Cults3D / Etsy Storefront (USD)
+        - Afdian / Xianyu Escrow (CNY 人民币)
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Delivery Contact (or confirm delivery via GitHub reply / email)
+      placeholder: "Your preferred email or platform handle (do NOT post payment card numbers)"
+    validations:
+      required: false
+  - type: textarea
+    id: notes
+    attributes:
+      label: Printer Model / Custom Tolerance Notes (Optional)
+      placeholder: "e.g., Bambu X1C / A1 Mini, matte PLA, need 58mm Qi2 puck..."

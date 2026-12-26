@@ -1,0 +1,22 @@
+name: Custom CAD / 3D Print Engineering / Cycles Render Inquiry
+description: Book a 24-72h fixed-price engineering turnaround (STL Repair $79, 4K Product Renders $149, Parametric Enclosure CAD $299+)
+title: "[SERVICE] "
+labels: ["commission", "engineering-service"]
+body:
+  - type: dropdown
+    id: service_pack
+    attributes:
+      label: Service Package
+      options:
+        - Pack A — STL Repair, Support-Free Split & Bambu 3MF Pack ($79 / 24h)
+        - Pack B — Apple-Keynote 4K Cycles Render Pack (6 Shots + 360 Turntable) ($149 / 48h)
+        - Pack C — Parametric FreeCAD/SolidWorks Functional Enclosure or Mechanism ($299-$499 / 72h)
+    validations:
+      required: true
+  - type: textarea
+    id: specs
+    attributes:
+      label: Project Specifications & Target Dimensions
+      placeholder: "Target printer, key dimensions (mm), electronics/hardware components to fit, deadline..."
+    validations:
+      required: true

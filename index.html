@@ -4,7 +4,16 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>XuanChuang Industrial Digital Studio — Verified 3D Print CAD, Blender 4.5 &amp; Free STL Checker</title>
-<meta name="description" content="Precision FreeCAD B-Rep 3D printable Bambu Lab &amp; desk organizers (0.0 mm3 interference, 3MF + STEP), Blender 4.5 procedural engineering shaders, and a free offline browser STL checker." />
+<meta name="description" content="Precision FreeCAD B-Rep 3D printable Bambu Lab &amp; desk organizers (0.0 mm3 interference, 3MF + STEP), Blender 4.5 procedural engineering shaders, and free offline browser STL &amp; 3D print cost tools." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sarkstein-afk.github.io/xuanchuang-3d-studio/" />
+<meta property="og:title" content="XuanChuang Digital Studio — Verified Bambu 3MF/CAD Kits, Blender 4.5 &amp; Free STL Checker" />
+<meta property="og:description" content="Launch Special: All 8 verified CAD, Blender 4.5 &amp; Print-Farm digital kits under $10 ($1.99-$9.99 / ¥5-¥9.9) + free browser STL checker &amp; 5 MIT CLI tools." />
+<meta property="og:image" content="https://sarkstein-afk.github.io/xuanchuang-3d-studio/assets/og-cover.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"XuanChuang Free Browser STL Checker & Print-Cost Calculator","applicationCategory":"DesignApplication","operatingSystem":"Web Browser","url":"https://sarkstein-afk.github.io/xuanchuang-3d-studio/#stl-checker","offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"9.99","priceCurrency":"USD"}}
+</script>
 <style>
   :root { --bg:#090b10; --panel:#121620; --panel2:#0d1018; --line:#232a3b; --fg:#f1f5f9; --muted:#94a3b8; --green:#22c55e; --blue:#3b82f6; --amber:#f59e0b; }
   * { box-sizing:border-box; }
@@ -66,10 +75,10 @@
     <a class="brand" href="#">XuanChuang Industrial Digital Studio</a>
     <div class="nav-links">
       <a href="#catalog">8 Virtual SKUs + Bundles</a>
-      <a href="#stl-checker">Free Online STL Checker</a>
-      <a href="#services">Digital CAD &amp; Render Files</a>
+      <a href="#stl-checker">Free STL &amp; Cost Tools</a>
+      <a href="guides/bambu-lab-3d-print-tolerance-guide.html">Bambu Tolerance Guide</a>
       <a href="free_samples/BambuPro_5Min_Tolerance_Test_Coupon_FREE.stl" download>Free 5-Min Test STL</a>
-      <a href="https://github.com/sarkstein-afk/printaudit-lite" target="_blank" rel="noopener">Open-Source CLI</a>
+      <a href="https://github.com/sarkstein-afk" target="_blank" rel="noopener">5 Free MIT Tools</a>
     </div>
   </div>
 </nav>
@@ -262,7 +271,42 @@
         <div class="kpi"><div class="l">A1 Mini 180³</div><div class="v" id="oA1">—</div></div>
         <div class="kpi"><div class="l">X1C/P1S 256³</div><div class="v" id="o256">—</div></div>
       </div>
-      <p style="font-size:12.5px;color:var(--muted);margin-top:14px;">Need multi-object <b>.3MF</b> batch auditing, topological watertight/overhang checks, and Etsy/Cults3D/Xianyu <b>COGS &amp; profit pricing</b>? Check <a href="#catalog" style="color:#4ade80;">SKU-04 PrintAudit Pro</a> or our free MIT CLI <a href="https://github.com/sarkstein-afk/printaudit-lite" style="color:#60a5fa;" target="_blank" rel="noopener">printaudit-lite</a>.</p>
+      <p style="font-size:12.5px;color:var(--muted);margin-top:14px;">Need multi-object <b>.3MF</b> batch auditing, topological watertight/overhang checks, and Etsy/Cults3D/Xianyu <b>COGS &amp; profit pricing</b>? Check <a href="#catalog" style="color:#4ade80;">SKU-04 PrintAudit Pro ($2.99)</a> or our free MIT CLIs: <a href="https://github.com/sarkstein-afk/printaudit-lite" style="color:#60a5fa;" target="_blank" rel="noopener">printaudit-lite</a> · <a href="https://github.com/sarkstein-afk/bambu-3mf-inspector" style="color:#60a5fa;" target="_blank" rel="noopener">bambu-3mf-inspector</a> · <a href="https://github.com/sarkstein-afk/gridfinity-skadis-calc" style="color:#60a5fa;" target="_blank" rel="noopener">gridfinity-skadis-calc</a>.</p>
+    </div>
+  </section>
+
+  <div class="sec-title" id="cost-calc">
+    <h2>Free 3D Print Cost &amp; Gridfinity / Skadis Quick Calculator</h2>
+    <span>Auto-syncs filament grams from any STL dropped above · 100% browser-local</span>
+  </div>
+  <section class="tool-box">
+    <div>
+      <div style="font-weight:700;font-size:15px;margin-bottom:10px;">3D Print True COGS &amp; Margin Estimator</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12.5px;">
+        <label style="color:var(--muted);">Filament Weight (g)<input id="cGram" type="number" value="48" min="1" step="1" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:#fff;" /></label>
+        <label style="color:var(--muted);">Spool Price ($/kg)<input id="cSpool" type="number" value="18" min="1" step="0.5" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:#fff;" /></label>
+        <label style="color:var(--muted);">Print Time (hrs)<input id="cHrs" type="number" value="2.5" min="0.1" step="0.1" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:#fff;" /></label>
+        <label style="color:var(--muted);">Scrap/Waste Factor<input id="cWaste" type="number" value="1.15" min="1" step="0.05" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:#fff;" /></label>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Material + Waste</div><div class="v" id="rMat">$0.99</div></div>
+        <div class="kpi"><div class="l">True Unit Cost</div><div class="v" id="rCost">$2.12</div></div>
+        <div class="kpi"><div class="l">Suggested Retail</div><div class="v" style="color:#4ade80;" id="rPrice">$7.49</div></div>
+      </div>
+    </div>
+    <div>
+      <div style="font-weight:700;font-size:15px;margin-bottom:10px;">Gridfinity (42mm) &amp; IKEA Skadis Quick Spec</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:12.5px;">
+        <label style="color:var(--muted);">Grid X (42mm)<input id="gX" type="number" value="2" min="1" max="10" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:#fff;" /></label>
+        <label style="color:var(--muted);">Grid Y (42mm)<input id="gY" type="number" value="4" min="1" max="10" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:#fff;" /></label>
+        <label style="color:var(--muted);">Height U (7mm)<input id="gU" type="number" value="6" min="1" max="20" style="width:100%;margin-top:4px;padding:7px;border-radius:7px;border:1px solid var(--line);background:var(--panel2);color:#fff;" /></label>
+      </div>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Outer (mm)</div><div class="v" id="rGfOut">83.5×167.5</div></div>
+        <div class="kpi"><div class="l">With Lip (Z)</div><div class="v" id="rGfZ">46.4 mm</div></div>
+        <div class="kpi"><div class="l">A1 Mini Fit</div><div class="v" id="rGfFit">✓ Fits</div></div>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin-top:12px;">Read our <a href="guides/bambu-lab-3d-print-tolerance-guide.html" style="color:#60a5fa;">Bambu Lab Tolerance &amp; Sideways IKEA Skadis Cleat Guide</a> or grab the MIT CLI <a href="https://github.com/sarkstein-afk/gridfinity-skadis-calc" style="color:#60a5fa;" target="_blank" rel="noopener">gridfinity-skadis-calc</a>.</p>
     </div>
   </section>
 
@@ -365,8 +409,37 @@ function loadStl(f) {
     document.getElementById("oGram").textContent = `${g.toFixed(1)} g`;
     document.getElementById("oA1").textContent = (dx<=170&&dy<=170&&dz<=180) ? "✓ Fits" : "✗ Too Big";
     document.getElementById("o256").textContent = (dx<=246&&dy<=246&&dz<=256) ? "✓ Fits" : "✗ Too Big";
+    const cg = document.getElementById("cGram");
+    if (cg) { cg.value = Math.max(1, Math.round(g)); recalcTools(); }
   });
 }
+
+function recalcTools() {
+  const g = Math.max(1, parseFloat(document.getElementById("cGram").value) || 48);
+  const sp = Math.max(1, parseFloat(document.getElementById("cSpool").value) || 18);
+  const hrs = Math.max(0.1, parseFloat(document.getElementById("cHrs").value) || 2.5);
+  const w = Math.max(1, parseFloat(document.getElementById("cWaste").value) || 1.15);
+  const mat = (g / 1000.0) * sp * w;
+  const mach = hrs * 0.45; // depreciation + electricity baseline ($0.45/hr)
+  const cost = mat + mach;
+  const retail = Math.max(2.99, Math.ceil(cost * 3.5) - 0.01);
+  document.getElementById("rMat").textContent = "$" + mat.toFixed(2);
+  document.getElementById("rCost").textContent = "$" + cost.toFixed(2);
+  document.getElementById("rPrice").textContent = "$" + retail.toFixed(2);
+
+  const gx = Math.max(1, parseInt(document.getElementById("gX").value) || 2);
+  const gy = Math.max(1, parseInt(document.getElementById("gY").value) || 4);
+  const gu = Math.max(1, parseInt(document.getElementById("gU").value) || 6);
+  const ox = +(gx * 42 - 0.5).toFixed(1), oy = +(gy * 42 - 0.5).toFixed(1), oz = +(gu * 7 + 4.4).toFixed(1);
+  document.getElementById("rGfOut").textContent = `${ox}×${oy}`;
+  document.getElementById("rGfZ").textContent = `${oz} mm`;
+  document.getElementById("rGfFit").textContent = (ox <= 176 && oy <= 176 && oz <= 180) ? "✓ Fits" : "✗ >180mm";
+}
+["cGram","cSpool","cHrs","cWaste","gX","gY","gU"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", recalcTools);
+});
+recalcTools();
 </script>
 </body>
 </html>

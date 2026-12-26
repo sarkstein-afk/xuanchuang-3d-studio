@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Bambu Lab Tolerance, Cutter-Zone, AMS Silica &amp; IKEA Skadis 3D Printing Engineering Guide (EN/ZH)</title>
+<meta name="description" content="Practical FDM 3D printing tolerance cheatsheet for Bambu Lab X1C/P1S/A1/A1 Mini: 0.30-0.35mm snap-fit clearances, P1/X1 cutter zone avoidance, 1.8mm AMS desiccant slots, and 3x-stronger sideways IKEA Skadis hooks." />
+<meta property="og:title" content="Bambu Lab 3D Print Tolerance &amp; Structural Design Guide (EN/ZH)" />
+<meta property="og:description" content="Verified clearances for Bambu Lab printers, Gridfinity bins, AMS silica pods, and sideways IKEA Skadis cleats + free offline browser STL checker." />
+<meta property="og:image" content="https://sarkstein-afk.github.io/xuanchuang-3d-studio/assets/og-cover.jpg" />
+<style>
+  :root { --bg:#090b10; --panel:#121620; --line:#232a3b; --fg:#f1f5f9; --muted:#94a3b8; --green:#22c55e; --blue:#60a5fa; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--fg); line-height:1.7; }
+  .wrap { max-width:860px; margin:0 auto; padding:32px 20px 72px; }
+  a { color:var(--blue); }
+  .back { display:inline-block; margin-bottom:20px; font-size:13px; text-decoration:none; color:#4ade80; font-weight:700; }
+  h1 { font-size:32px; line-height:1.2; margin:0 0 12px; }
+  h2 { font-size:22px; margin:34px 0 10px; border-bottom:1px solid var(--line); padding-bottom:6px; }
+  p, li { color:#cbd5e1; font-size:15px; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:18px 0; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:14px; }
+  th, td { border:1px solid var(--line); padding:10px 12px; text-align:left; }
+  th { background:#111827; color:#fff; }
+  .cta { display:inline-block; margin-top:10px; padding:10px 18px; border-radius:9px; background:#16a34a; color:#fff; text-decoration:none; font-weight:700; font-size:14px; }
+  code { background:#1e293b; padding:2px 6px; border-radius:5px; font-size:13px; color:#e2e8f0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="../index.html">← Back to XuanChuang Studio &amp; Free Browser STL Checker</a>
+  <h1>Bambu Lab FDM Tolerance, AMS Silica &amp; IKEA Skadis Engineering Cheatsheet (EN / 中文)</h1>
+  <p>Real-world parametric CAD clearances verified across <b>Bambu Lab X1C, P1S, A1, and A1 Mini</b> (0.4 mm nozzle, 0.20 mm layer height, standard PLA/PETG). Every rule below is mathematically enforced in our free MIT CLIs and audited digital kits.</p>
+
+  <h2>1. Reliable Press-Fit, Sliding &amp; Snap-Fit Clearances (公差速查表)</h2>
+  <table>
+    <thead><tr><th>Joint Type / 配合类型</th><th>Per-Side Clearance / 单边间隙</th><th>Typical Application / 典型场景</th></tr></thead>
+    <tbody>
+      <tr><td>Press-fit magnet / 磁铁压配 (Ø6×2mm)</td><td><code>+0.10 to +0.15 mm</code> (Ø6.2–6.3 mm hole)</td><td>Gridfinity baseplates, MagSafe docks, magnetic screw trays</td></tr>
+      <tr><td>Snug dovetail / 紧配燕尾槽</td><td><code>0.20 to 0.25 mm</code></td><td>Zero-screw modular desk stands, removable Watch wings</td></tr>
+      <tr><td>Smooth sliding drawer / 顺滑抽屉与卡扣</td><td><code>0.30 to 0.35 mm</code></td><td>Tool drawers, snap-fit ESP32 electronics lids, dust covers</td></tr>
+      <tr><td>IKEA Skadis T-lock cleat / 宜家洞洞板卡扣</td><td><code>4.6 mm</code> cleat width for <code>5.0 mm</code> slot</td><td>Sideways-printed 3×-strength modular workbench hooks</td></tr>
+    </tbody>
+  </table>
+  <p>Tip: Before printing a 120 g assembly, always print a 5-minute tolerance coupon — <a href="../free_samples/BambuPro_5Min_Tolerance_Test_Coupon_FREE.stl" download>download our free 5-Minute Tolerance Test Coupon (.STL)</a>.</p>
+
+  <h2>2. Avoiding the Bambu P1S / X1C Front-Left Cutter Exclusion Zone</h2>
+  <p>On P1 and X1 series printers, the front-left corner (<code>X &lt; 18 mm, Y &lt; 28 mm</code>) is reserved for the mechanical filament cutter lever. Placing tall skirts or dense parts inside that corner risks collisions during AMS filament changes. You can automatically check multi-object <code>.3MF</code> files in milliseconds using our free MIT tool <a href="https://github.com/sarkstein-afk/bambu-3mf-inspector" target="_blank" rel="noopener">bambu-3mf-inspector</a> or test any <code>.STL</code> locally in our <a href="../index.html#stl-checker">Free Browser STL Checker</a>.</p>
+
+  <h2>3. AMS Desiccant Pods: Why 1.8 mm Vent Slots Matter</h2>
+  <p>Indicating silica gel beads are typically 2–4 mm in diameter. Slots wider than 2.2 mm leak dust and fractured beads into the AMS bottom shell; slots narrower than 1.4 mm choke airflow. Locking slot width at <code>1.8 mm</code> with 45° self-supporting chamfers keeps beads sealed while printing 100% support-free.</p>
+
+  <h2>4. Why Sideways-Printed IKEA Skadis Hooks Are ~3× Stronger</h2>
+  <p>Integrated vertical pegboard hooks fail along Z-axis layer lines under cantilever shear. Splitting the hook into a separate T-lock cleat printed <b>flat on the XY build plate</b> aligns continuous perimeter toolpaths with the load path, eliminating snapping and removing supports completely. Compute exact staggered <code>40×20 mm</code> Skadis layouts or <code>42 mm</code> Gridfinity bin dimensions with our free MIT CLI <a href="https://github.com/sarkstein-afk/gridfinity-skadis-calc" target="_blank" rel="noopener">gridfinity-skadis-calc</a>.</p>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px;">Want All 8 Audited CAD, Blender 4.5 &amp; Print-Farm Kits? (Launch Special Under $10)</h3>
+    <p style="margin:0 0 10px;">Every kit includes 0.0 mm³ zero-interference STEP + FreeCAD source, support-free 1-plate Bambu 3MFs, Blender 4.5 procedural materials/KitBash, and offline print-farm calculators. Launch special: single kits from <b>$1.99</b>, 4-in-1 CAD Bundle <b>$4.99 / ¥5.0</b>, or All-8 Master Vault (378 MB) <b>$9.99 / ¥9.9</b>.</p>
+    <a class="cta" href="../index.html#bundles">Explore Launch-Special Bundles (Under $10 / ¥9.9) →</a>
+  </div>
+</div>
+</body>
+</html>
